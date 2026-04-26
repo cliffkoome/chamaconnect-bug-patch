@@ -1,4 +1,33 @@
+# ChamaConnect Security PoC
+
+!Next.js
+!TypeScript
+!MongoDB
+!Mongoose
+
+This project is a Proof of Concept (PoC) demonstrating the identification and remediation of several common web application vulnerabilities within a Next.js application.
+
+## The Exploit Chain
+
+The original application was vulnerable to a chain of exploits that could lead to a full data breach:
+
+1.  **Insecure Cookie Configuration**: The session cookie lacked `HttpOnly` and `SameSite` flags, making it vulnerable to theft via Cross-Site Scripting (XSS).
+2.  **Data Exposure**: An API endpoint leaked sensitive user information, including password hashes and OTP data, which could be used for offline attacks.
+3.  **Mass Assignment**: A profile update endpoint allowed users to modify any field in their user document, including their role, enabling privilege escalation.
 4.  **BOLA Data Harvest**: After taking over an account, the attacker could exploit a Broken Object Level Authorization (BOLA) vulnerability in the groups API endpoint. By iterating through group IDs (`/api/groups/1`, `/api/groups/2`, etc.), the attacker could exfiltrate data from any group in the system, regardless of their membership status.
+
+## Table of Contents
+
+- How to Set Up and Test This PoC
+  - Prerequisites
+  - Step 1: Project Setup
+  - Step 2: Environment Configuration
+  - Step 3: Database Seeding
+  - Step 4: Run the Application
+  - Step 5: Executing the Tests
+- Summary of Security Fixes
+- Learn More
+- Deploy on Vercel
 
 ## How to Set Up and Test This PoC
 
@@ -112,4 +141,3 @@ This test verifies that users can only access data for groups they are members o
 2.  On the dashboard, paste the same **Group ID** into the form.
 3.  Click "Fetch Group".
 4.  **Expected Result**: You should see an error message: `Forbidden: You are not a member of this group.`. This proves the BOLA fix is working correctly and preventing unauthorized data access.
-
